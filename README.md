@@ -14,9 +14,18 @@ Other scripts: `npm test`, `npm run lint`, `npm run build` (output in `build/`).
 
 ## Configuration
 
-Copy `env.example` to `.env`. Production builds need every value except `VITE_OIDC_SCOPE`. Register the client with
-your provider as a public client (PKCE, no secret) with refresh tokens enabled, redirect URI `<origin>/auth/callback`
-and post-logout URI `<origin>/`. The host must serve `index.html` for unknown paths.
+The app reads two settings when it starts, so one build works in every environment: `FAB_AUTH_REALM_URL` (Keycloak realm
+URL) and `FAB_API_URL`. In development they come from `.env` (see `env.example`); in the container, from its environment.
+The Keycloak realm needs a public client named `PWA` with redirect URI `<origin>/auth/callback`, post-logout URI
+`<origin>/` and web origin `<origin>`.
+
+## Docker
+
+- `./docker.ps1` builds `ghcr.io/farabank/pwa-local:<branch>`.
+- `./recompose.ps1` builds and starts the app with its API, Keycloak and other services: app on
+  http://localhost:19591, API on :19500, Keycloak on :19513. `./decompose.ps1` removes it all, including data.
+- `.github/workflows/build.yml` lints, tests and pushes `ghcr.io/farabank/pwa-dev:<branch>` on every push. It needs the
+  `FAB_REPOS_RO_FG_PAT` secret.
 
 ## How it works
 

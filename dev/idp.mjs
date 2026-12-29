@@ -7,7 +7,7 @@ const app = 'http://localhost:5191'
 const provider = new Provider(issuer, {
 	clients: [
 		{
-			client_id: 'pwa-fab',
+			client_id: 'PWA',
 			token_endpoint_auth_method: 'none',
 			grant_types: ['authorization_code', 'refresh_token'],
 			response_types: ['code'],
