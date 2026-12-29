@@ -1,4 +1,4 @@
-# Host ports are 195NN. NN is the service, as described in svc-fab/compose.yml, plus:
+# Host ports are 192NN. NN is the service, as described in svc-fab/compose.yml, plus:
 #   91     pwa, direct
 # The other images come from svc-fab. Start this stack with recompose.ps1.
 services:
@@ -9,14 +9,15 @@ services:
       args:
         ND_VER: ${ND_VER}
         NX_VER: ${NX_VER}
+        OG_VER: ${OG_VER}
     container_name: fab__pwa__pwa
     hostname: fab-pwa
     restart: always
     environment:
-      FAB_AUTH_REALM_URL: http://localhost:19513/realms/fab
-      FAB_API_URL: http://localhost:19500
+      FAB_AUTH_REALM_URL: http://localhost:19213/realms/fab
+      FAB_API_URL: http://localhost:19200
     ports:
-      - "19591:80"
+      - "19291:80"
     depends_on:
       fab_api:
         condition: service_healthy
@@ -28,10 +29,10 @@ services:
     restart: always
     environment:
       CorsConfig__Origins__0: http://localhost:5191
-      CorsConfig__Origins__1: http://localhost:19591
-      OAuth2Config__PublicRealmUrl: http://localhost:19513/realms/fab
-      OAuth2Config__Issuers__0: http://localhost:19513/realms/fab
-      StorageConfig__publicUrl: http://localhost:19514
+      CorsConfig__Origins__1: http://localhost:19291
+      OAuth2Config__PublicRealmUrl: http://localhost:19213/realms/fab
+      OAuth2Config__Issuers__0: http://localhost:19213/realms/fab
+      StorageConfig__publicUrl: http://localhost:19214
     secrets:
       - pg_fab_dml_api_password
       - pg_fab_ddl_fw_password
@@ -41,7 +42,7 @@ services:
       oseg:
         condition: service_healthy
     ports:
-      - "19590:8080"
+      - "19290:8080"
     healthcheck:
       test:
         [
@@ -65,9 +66,9 @@ services:
       - ltse_keys_vl:/etc/letsencrypt
       - ltse_libs_vl:/var/lib/letsencrypt
     ports:
-      - "19500:8000"
-      - "19513:8013"
-      - "19514:8014"
+      - "19200:8000"
+      - "19213:8013"
+      - "19214:8014"
     depends_on:
       - sw-s3
       - kckc
@@ -142,7 +143,7 @@ services:
     hostname: pg-mg
     restart: always
     ports:
-      - "19584:80"
+      - "19284:80"
     depends_on:
       pgdb:
         condition: service_healthy
@@ -156,7 +157,7 @@ services:
     hostname: kc
     restart: always
     ports:
-      - "19583:8080"
+      - "19283:8080"
     depends_on:
       pgdb:
         condition: service_healthy
@@ -168,8 +169,8 @@ services:
     container_name: fab__pwa__os_eg
     restart: always
     ports:
-      - "19585:9200"
-      - "19586:9600"
+      - "19285:9200"
+      - "19286:9600"
     depends_on:
       pgdb:
         condition: service_healthy
@@ -191,7 +192,7 @@ services:
     container_name: fab__pwa__os_ui
     restart: always
     ports:
-      - "19587:5601"
+      - "19287:5601"
     depends_on:
       oseg:
         condition: service_healthy

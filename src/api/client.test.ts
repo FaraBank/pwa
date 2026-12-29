@@ -2,6 +2,7 @@ import { ErrorResponse, User } from 'oidc-client-ts'
 import { beforeEach, expect, test, vi } from 'vitest'
 import { refreshSession, userManager } from '../auth/session'
 import { apiFetch } from './client'
+import { currenciesApi } from './publicClient'
 
 function makeUser(access_token: string, expiresIn = 300) {
 	return new User({
@@ -48,7 +49,7 @@ test('an expired token is refreshed before the request', async () => {
 
 test('a refused refresh ends the session', async () => {
 	vi.spyOn(userManager, 'signinSilent').mockRejectedValue(new ErrorResponse({ error: 'invalid_grant' }))
-	await expect(apiFetch('/a')).rejects.toMatchObject({ status: 401 })
+	expect((await apiFetch('/a')).status).toBe(401)
 	expect(await userManager.getUser()).toBeNull()
 })
 
@@ -61,4 +62,13 @@ test('a network failure during refresh keeps the session', async () => {
 test('absolute URLs are rejected so the token cannot leak', async () => {
 	await expect(apiFetch('https://evil.test/')).rejects.toThrow()
 	expect(fetchMock).not.toHaveBeenCalled()
+})
+
+test('the generated client calls the API with the session token', async () => {
+	mockRefresh()
+	fetchMock.mockImplementation(async (_url, { headers }) =>
+		headers.get('Authorization') === 'Bearer new' ? Response.json([]) : new Response(null, { status: 401 }),
+	)
+	await expect(currenciesApi.listCurrencies()).resolves.toEqual([])
+	expect(fetchMock.mock.lastCall?.[0]).toBe('http://api.test/v1/Public/Currencies')
 })

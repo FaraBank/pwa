@@ -17,9 +17,7 @@
     "jsx": "react-jsx",
 
     /* Linting */
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "erasableSyntaxOnly": true,
+    /* noUnusedLocals, noUnusedParameters and erasableSyntaxOnly are off for src/api/gen; oxlint reports unused code. */
     "noFallthroughCasesInSwitch": true
   },
   "include": ["src", "vitest.setup.ts"]

@@ -1,7 +1,6 @@
 import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
 import { defaultLanguage, languageCodes, languages, toLanguageCode } from './languages'
-import ar from './locales/ar.json'
 import en from './locales/en.json'
 import fa from './locales/fa.json'
 
@@ -27,7 +26,7 @@ const initialLanguage = detectLanguage()
 applyToDocument(initialLanguage)
 
 void i18n.use(initReactI18next).init({
-	resources: { en: { translation: en }, fa: { translation: fa }, ar: { translation: ar } },
+	resources: { en: { translation: en }, fa: { translation: fa } },
 	lng: initialLanguage,
 	fallbackLng: defaultLanguage,
 	supportedLngs: languageCodes,

@@ -59,8 +59,19 @@ jobs:
           node-version: 24
           cache: npm
 
+      # openapi-generator-cli runs a Java jar.
+      - name: Set up JDK for OpenAPI generator
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+
       - name: Restore dependencies
         run: npm ci
+
+      # src/api/gen is git-ignored, so generate it from the committed spec.
+      - name: Generate API SDK
+        run: npm run apiGen
 
       - name: Lint
         run: npm run lint
@@ -97,6 +108,7 @@ jobs:
           build-args: |
             ND_VER=${{ env.ND_VER }}
             NX_VER=${{ env.NX_VER }}
+            OG_VER=${{ env.OG_VER }}
           tags: |
             ghcr.io/${{ env.OWNER_LOWERCASE }}/${{ github.event.repository.name }}-dev:${{ env.FAB_TAG }}
 

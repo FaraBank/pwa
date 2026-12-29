@@ -1,5 +1,5 @@
 import type { Localization } from '@mui/material/locale'
-import { arEG, enUS, faIR } from '@mui/material/locale'
+import { enUS, faIR } from '@mui/material/locale'
 
 interface Language {
 	/** Name shown in the language menu, in the language itself. */
@@ -13,7 +13,6 @@ interface Language {
 export const languages = {
 	en: { label: 'English', direction: 'ltr', locale: 'en-US', mui: enUS },
 	fa: { label: 'فارسی', direction: 'rtl', locale: 'fa-IR', mui: faIR },
-	ar: { label: 'العربية', direction: 'rtl', locale: 'ar-EG', mui: arEG },
 } satisfies Record<string, Language>
 
 export type LanguageCode = keyof typeof languages

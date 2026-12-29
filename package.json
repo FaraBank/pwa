@@ -5,11 +5,12 @@
 	"type": "module",
 	"scripts": {
 		"dev": "vite",
-		"idp": "node dev/idp.mjs",
 		"build": "tsc -b && vite build",
 		"lint": "oxlint -c oxlint.json",
 		"test": "vitest run",
-		"preview": "vite preview"
+		"preview": "vite preview",
+		"apiGet": "node deps/swagger.js Public && npm run apiGen",
+		"apiGen": "rimraf src/api/gen/pub && npx @openapitools/openapi-generator-cli generate -i ./deps/PublicVersion1.json -g typescript-fetch -o src/api/gen/pub"
 	},
 	"dependencies": {
 		"@emotion/cache": "^11.14.0",
@@ -35,8 +36,8 @@
 		"@types/stylis": "^4.2.7",
 		"@vitejs/plugin-react": "^6.4.0",
 		"jsdom": "^31.3.0",
-		"oidc-provider": "^9.16.4",
 		"oxlint": "^1.100.0",
+		"rimraf": "^6.1.7",
 		"typescript": "^7.1.2",
 		"vite": "^8.4.6",
 		"vitest": "^5.1.2"
