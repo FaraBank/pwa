@@ -1,7 +1,7 @@
 import { ErrorResponse, User } from 'oidc-client-ts'
 import { beforeEach, expect, test, vi } from 'vitest'
 import { refreshSession, userManager } from '../auth/session'
-import { apiFetch } from './client'
+import { apiFetch, fileUrl } from './client'
 import { currenciesApi } from './publicClient'
 
 function makeUser(access_token: string, expiresIn = 300) {
@@ -71,4 +71,19 @@ test('the generated client calls the API with the session token', async () => {
 	)
 	await expect(currenciesApi.listCurrencies()).resolves.toEqual([])
 	expect(fetchMock.mock.lastCall?.[0]).toBe('http://api.test/v1/Public/Currencies')
+	expect(fetchMock.mock.lastCall?.[1].headers.get('api-client')).toBe('PWA#1')
+})
+
+test('file addresses carry the client key', () => {
+	expect(fileUrl('/v1/Public/Files/1')).toBe('http://api.test/v1/Public/Files/1?api-client=PWA%231')
+})
+
+test.each([
+	['en', 'en-US'],
+	['fa', 'fa-IR'],
+])('language %s is sent as the culture %s', async (lang, culture) => {
+	document.documentElement.lang = lang
+	mockRefresh()
+	await apiFetch('/a')
+	expect(fetchMock.mock.lastCall?.[1].headers.get('Accept-Language')).toBe(culture)
 })

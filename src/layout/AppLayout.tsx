@@ -1,3 +1,4 @@
+import AccountBalanceIcon from '@mui/icons-material/AccountBalance'
 import DashboardIcon from '@mui/icons-material/Dashboard'
 import LogoutIcon from '@mui/icons-material/Logout'
 import MenuIcon from '@mui/icons-material/Menu'
@@ -26,12 +27,14 @@ const drawerWidth = 240
 
 const navItems = [
 	{ to: '/', label: 'nav.dashboard', icon: <DashboardIcon /> },
+	{ to: '/banks', label: 'nav.banks', icon: <AccountBalanceIcon /> },
 	{ to: '/profile', label: 'nav.profile', icon: <PersonIcon /> },
 ] as const
 
 export function AppLayout() {
 	const { t } = useTranslation()
 	const { pathname } = useLocation()
+	const isCurrent = (to: string) => pathname === to || (to !== '/' && pathname.startsWith(`${to}/`))
 	const isDesktop = useMediaQuery((theme) => theme.breakpoints.up('md'))
 	const [menuOpen, setMenuOpen] = useState(false)
 
@@ -77,8 +80,8 @@ export function AppLayout() {
 							key={to}
 							component={Link}
 							to={to}
-							selected={pathname === to}
-							aria-current={pathname === to ? 'page' : undefined}
+							selected={isCurrent(to)}
+							aria-current={isCurrent(to) ? 'page' : undefined}
 							onClick={() => setMenuOpen(false)}
 						>
 							<ListItemIcon>{icon}</ListItemIcon>

@@ -1,6 +1,8 @@
 import { BrowserRouter, Route, Routes } from 'react-router'
 import { AuthProvider } from './auth/AuthProvider'
 import { RequireAuth } from './auth/RequireAuth'
+import { BankAccountFormPage } from './banks/BankAccountFormPage'
+import { BankAccountsPage } from './banks/BankAccountsPage'
 import { AppLayout } from './layout/AppLayout'
 import { AuthCallbackPage } from './pages/AuthCallbackPage'
 import { DashboardPage } from './pages/DashboardPage'
@@ -20,6 +22,9 @@ export function App() {
 						<Route element={<RequireAuth />}>
 							<Route element={<AppLayout />}>
 								<Route index element={<DashboardPage />} />
+								<Route path="banks" element={<BankAccountsPage />} />
+								<Route path="banks/new" element={<BankAccountFormPage key="new" />} />
+								<Route path="banks/:globalId" element={<BankAccountFormPage key="edit" />} />
 								<Route path="profile" element={<ProfilePage />} />
 							</Route>
 						</Route>

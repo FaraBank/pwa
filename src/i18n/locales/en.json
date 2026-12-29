@@ -9,6 +9,7 @@
 	},
 	"nav": {
 		"dashboard": "Dashboard",
+		"banks": "Banks",
 		"profile": "Profile"
 	},
 	"auth": {
@@ -31,10 +32,41 @@
 		"number": "Number",
 		"currency": "Currency"
 	},
+	"banks": {
+		"title": "Bank accounts",
+		"add": "Add bank account",
+		"edit": "Edit bank account",
+		"empty": "No bank accounts have been added on this device.",
+		"loadFailed": "Bank accounts could not be loaded.",
+		"someFailed": "Some bank accounts could not be loaded.",
+		"retry": "Try again",
+		"bank": "Bank",
+		"bankRequired": "Please select a bank",
+		"currency": "Currency",
+		"currencyRequired": "Please select a currency",
+		"iban": "IBAN",
+		"ibanInvalid": "Please enter a valid IBAN",
+		"helperName": "Account name",
+		"holderName": "Holder name",
+		"number": "Account number",
+		"customerID": "Customer ID",
+		"comment": "Comment",
+		"rejected": "The bank account was not accepted. Check the details; the IBAN may belong to another user.",
+		"saveFailed": "The bank account could not be saved. Please try again.",
+		"noMatch": "Nothing matches your search",
+		"ibanRequired": "IBAN needed",
+		"ibanInUse": "There is already a bank account with this IBAN",
+		"optionalDetails": "Optional details",
+		"helperNamePlaceholder": "Like Salary, Savings, etc.",
+		"holderNamePlaceholder": "Name of person(s) owning the account",
+		"balance": "Balance",
+		"submit": "Submit"
+	},
 	"profile": {
 		"name": "Name",
 		"email": "Email",
-		"subject": "User ID"
+		"subject": "User ID",
+		"manage": "Manage profile"
 	},
 	"notFound": {
 		"title": "Page not found",
