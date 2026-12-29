@@ -2,7 +2,7 @@
 import Provider from 'oidc-provider'
 
 const issuer = 'http://localhost:4000'
-const app = 'http://localhost:5173'
+const app = 'http://localhost:5191'
 
 const provider = new Provider(issuer, {
 	clients: [

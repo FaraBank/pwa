@@ -7,7 +7,7 @@ React + Vite + MUI app with English, Persian and Arabic (LTR/RTL), and OAuth 2.0
 ```bash
 npm install
 npm run idp   # development identity provider on :4000, any username/password works
-npm run dev   # app on :5173
+npm run dev   # app on :5191
 ```
 
 Other scripts: `npm test`, `npm run lint`, `npm run build` (output in `build/`).
