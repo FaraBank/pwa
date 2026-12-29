@@ -13,6 +13,9 @@ const caches = {
 	rtl: createCache({ key: 'muirtl', stylisPlugins: [prefixer, rtlPlugin] }),
 }
 
+/** From the FaraBank logo (gfx-fab, Logo/Purple/farabank-logo.svg). */
+const logo = { magenta: '#d51889', darkMagenta: '#982169', lightGrey: '#f1f0f0' }
+
 export function AppThemeProvider({ children }: { children: ReactNode }) {
 	const { direction, mui } = useLanguage()
 
@@ -23,8 +26,15 @@ export function AppThemeProvider({ children }: { children: ReactNode }) {
 					direction,
 					cssVariables: { colorSchemeSelector: 'class' },
 					colorSchemes: {
-						light: { palette: { primary: { main: '#0b5d57' }, background: { default: '#f5f7f7' } } },
-						dark: { palette: { primary: { main: '#6cc5bc' } } },
+						light: {
+							palette: {
+								primary: { main: logo.darkMagenta },
+								secondary: { main: logo.magenta },
+								background: { default: logo.lightGrey },
+							},
+						},
+						// Tints of the logo colors: the originals are too dark to read on a dark background.
+						dark: { palette: { primary: { main: '#f272b6' }, secondary: { main: '#d3a3b9' } } },
 					},
 					shape: { borderRadius: 10 },
 					typography: { fontFamily: '"Vazirmatn Variable", system-ui, sans-serif' },
