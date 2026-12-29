@@ -5,8 +5,19 @@ interface SignInState {
 	returnTo: string
 }
 
+const endpoints = `${env.oidcAuthority}/protocol/openid-connect`
+
 export const userManager = new UserManager({
 	authority: env.oidcAuthority,
+	// Keycloak's fixed addresses. Without them the library downloads them first, so sign-in would not redirect at once.
+	metadata: {
+		issuer: env.oidcAuthority,
+		authorization_endpoint: `${endpoints}/auth`,
+		token_endpoint: `${endpoints}/token`,
+		userinfo_endpoint: `${endpoints}/userinfo`,
+		revocation_endpoint: `${endpoints}/revoke`,
+		end_session_endpoint: `${endpoints}/logout`,
+	},
 	client_id: env.oidcClientId,
 	scope: env.oidcScope,
 	redirect_uri: `${window.location.origin}/auth/callback`,
@@ -17,7 +28,7 @@ export const userManager = new UserManager({
 	// sessionStorage is per tab and cleared when the tab closes.
 	userStore: new WebStorageStateStore({ store: window.sessionStorage }),
 	stateStore: new WebStorageStateStore({ store: window.sessionStorage }),
-	// Renewal goes through refreshSession() so that it never runs twice at once.
+	// AuthProvider renews through refreshSession() so that it never runs twice at once.
 	automaticSilentRenew: false,
 })
 
