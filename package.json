@@ -1,0 +1,44 @@
+{
+	"name": "pwa-fab",
+	"private": true,
+	"version": "0.0.0",
+	"type": "module",
+	"scripts": {
+		"dev": "vite",
+		"idp": "node dev/idp.mjs",
+		"build": "tsc -b && vite build",
+		"lint": "oxlint -c oxlint.json",
+		"test": "vitest run",
+		"preview": "vite preview"
+	},
+	"dependencies": {
+		"@emotion/cache": "^11.14.0",
+		"@emotion/react": "^11.14.0",
+		"@emotion/styled": "^11.14.1",
+		"@fontsource-variable/vazirmatn": "^6.0.1",
+		"@mui/icons-material": "^9.6.0",
+		"@mui/material": "^9.6.0",
+		"@mui/stylis-plugin-rtl": "^9.6.0",
+		"i18next": "^27.2.17",
+		"oidc-client-ts": "^3.5.0",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
+		"react-i18next": "^18.0.5",
+		"react-router": "^8.5.5",
+		"stylis": "^4.4.0"
+	},
+	"devDependencies": {
+		"@testing-library/react": "^16.3.3",
+		"@types/node": "^26.6.12",
+		"@types/react": "^19.3.4",
+		"@types/react-dom": "^19.3.0",
+		"@types/stylis": "^4.2.7",
+		"@vitejs/plugin-react": "^6.4.0",
+		"jsdom": "^31.3.0",
+		"oidc-provider": "^9.16.4",
+		"oxlint": "^1.100.0",
+		"typescript": "^7.1.2",
+		"vite": "^8.4.6",
+		"vitest": "^5.1.2"
+	}
+}
