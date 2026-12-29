@@ -1,0 +1,43 @@
+{
+	"app": {
+		"name": "FaraBank",
+		"openMenu": "Open menu",
+		"language": "Language",
+		"lightMode": "Switch to light mode",
+		"darkMode": "Switch to dark mode",
+		"loading": "Loading"
+	},
+	"nav": {
+		"dashboard": "Dashboard",
+		"profile": "Profile"
+	},
+	"auth": {
+		"signIn": "Sign in",
+		"signOut": "Sign out",
+		"welcome": "Welcome",
+		"prompt": "Sign in with your account to continue.",
+		"signInFailed": "Sign-in did not complete. Please try again.",
+		"unreachable": "The sign-in service cannot be reached. Please try again."
+	},
+	"dashboard": {
+		"greeting": "Hello, {{name}}",
+		"session": "Session",
+		"expiresAt": "Access token valid until {{time}}",
+		"renewal": "It is renewed automatically before it expires.",
+		"renewNow": "Renew now",
+		"renewFailed": "The session could not be renewed.",
+		"formats": "Regional formats",
+		"date": "Date",
+		"number": "Number",
+		"currency": "Currency"
+	},
+	"profile": {
+		"name": "Name",
+		"email": "Email",
+		"subject": "User ID"
+	},
+	"notFound": {
+		"title": "Page not found",
+		"back": "Back to dashboard"
+	}
+}

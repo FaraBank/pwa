@@ -1,0 +1,64 @@
+import { ErrorResponse, User } from 'oidc-client-ts'
+import { beforeEach, expect, test, vi } from 'vitest'
+import { refreshSession, userManager } from '../auth/session'
+import { apiFetch } from './client'
+
+function makeUser(access_token: string, expiresIn = 300) {
+	return new User({
+		access_token,
+		refresh_token: 'refresh',
+		token_type: 'Bearer',
+		expires_at: Math.floor(Date.now() / 1000) + expiresIn,
+		profile: { sub: 'u', iss: 'i', aud: 'a', exp: 0, iat: 0 },
+	})
+}
+
+const fetchMock = vi.fn<(url: string, init: { headers: Headers }) => Promise<Response>>()
+
+beforeEach(async () => {
+	fetchMock.mockReset()
+	fetchMock.mockImplementation(async (_url, { headers }) =>
+		new Response(null, { status: headers.get('Authorization') === 'Bearer new' ? 200 : 401 }),
+	)
+	vi.stubGlobal('fetch', fetchMock)
+	await userManager.storeUser(makeUser('old'))
+})
+
+function mockRefresh() {
+	return vi.spyOn(userManager, 'signinSilent').mockImplementation(async () => {
+		const user = makeUser('new')
+		await userManager.storeUser(user)
+		return user
+	})
+}
+
+test('parallel 401s share one refresh and are retried', async () => {
+	const refresh = mockRefresh()
+	const responses = await Promise.all([apiFetch('/a'), apiFetch('/b'), apiFetch('/c')])
+	expect(responses.every((response) => response.ok)).toBe(true)
+	expect(refresh).toHaveBeenCalledTimes(1)
+})
+
+test('an expired token is refreshed before the request', async () => {
+	await userManager.storeUser(makeUser('old', -10))
+	mockRefresh()
+	await apiFetch('/a')
+	expect(fetchMock).toHaveBeenCalledTimes(1)
+})
+
+test('a refused refresh ends the session', async () => {
+	vi.spyOn(userManager, 'signinSilent').mockRejectedValue(new ErrorResponse({ error: 'invalid_grant' }))
+	await expect(apiFetch('/a')).rejects.toMatchObject({ status: 401 })
+	expect(await userManager.getUser()).toBeNull()
+})
+
+test('a network failure during refresh keeps the session', async () => {
+	vi.spyOn(userManager, 'signinSilent').mockRejectedValue(new TypeError('Failed to fetch'))
+	await expect(refreshSession()).rejects.toThrow('Failed to fetch')
+	expect(await userManager.getUser()).not.toBeNull()
+})
+
+test('absolute URLs are rejected so the token cannot leak', async () => {
+	await expect(apiFetch('https://evil.test/')).rejects.toThrow()
+	expect(fetchMock).not.toHaveBeenCalled()
+})
