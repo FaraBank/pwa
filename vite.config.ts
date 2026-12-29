@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react'
 import type { Connect, Plugin } from 'vite'
 import { defineConfig } from 'vitest/config'
 
-/** Serves /config.js from .env, as docker/runtime-config.sh does in the container. Defaults match compose.yml. */
+/** Serves /config.js from .env, as server.js does in the container. Defaults match compose.yml. */
 function runtimeConfig(): Plugin {
 	const serve = (middlewares: Connect.Server, root: string) => {
 		// Not loadEnv: FAB_ variables exported in the shell for other projects would win over .env.

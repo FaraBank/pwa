@@ -24,6 +24,9 @@ The Keycloak realm needs a public client named `PWA` with redirect URI `<origin>
 
 ## Docker
 
+The image runs `server.js`, which needs only what is in `dependencies`. Libraries bundled into the app go in
+`devDependencies`, so they stay out of the image.
+
 - `./docker.ps1` builds `ghcr.io/farabank/pwa-local:<branch>`.
 - `./recompose.ps1` builds and starts the app with its API, Keycloak and other services: app on
   http://localhost:19291, API on :19200, Keycloak on :19213. `./decompose.ps1` removes it all, including data.

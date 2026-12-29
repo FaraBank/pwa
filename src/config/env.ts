@@ -5,7 +5,7 @@ interface RuntimeConfig {
 
 declare global {
 	interface Window {
-		/** Set by /config.js: docker/runtime-config.sh in the container, vite.config.ts in development. */
+		/** Set by /config.js: server.js in the container, vite.config.ts in development. */
 		__APP_CONFIG__?: Partial<RuntimeConfig>
 	}
 }

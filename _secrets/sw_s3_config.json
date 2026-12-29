@@ -1,0 +1,9 @@
+{
+	"identities": [
+		{
+			"name": "fab",
+			"credentials": [{ "accessKey": "FILE_S3_KEY", "secretKey": "SECRET33" }],
+			"actions": ["Admin", "Read", "List", "Tagging", "Write"]
+		}
+	]
+}

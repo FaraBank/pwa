@@ -8,7 +8,6 @@ services:
       context: .
       args:
         ND_VER: ${ND_VER}
-        NX_VER: ${NX_VER}
         OG_VER: ${OG_VER}
     container_name: fab__pwa__pwa
     hostname: fab-pwa
@@ -17,7 +16,7 @@ services:
       FAB_AUTH_REALM_URL: http://localhost:19213/realms/fab
       FAB_API_URL: http://localhost:19200
     ports:
-      - "19291:80"
+      - "19291:3000"
     depends_on:
       fab_api:
         condition: service_healthy
@@ -103,10 +102,9 @@ services:
     image: chrislusf/seaweedfs:latest
     container_name: fab__pwa__sw_s3
     hostname: fab-sw-s3
-    command: s3 -filer=sw-fl:8888
-    environment:
-      - AWS_ACCESS_KEY_ID=FILE_S3_KEY
-      - AWS_SECRET_ACCESS_KEY=SECRET33
+    command: s3 -filer=sw-fl:8888 -config=/run/secrets/sw_s3_config
+    secrets:
+      - sw_s3_config
     depends_on:
       - sw-fl
 
@@ -207,23 +205,26 @@ volumes:
   ltse_libs_vl:
     name: fab__pwa__ltse_libs_vl
 
-# Development passwords, shared with svc-fab so that they match its images.
+# _secrets holds default passwords for development and is in git. They must match the ones in svc-fab/_secrets.
+# The S3 keys must match StorageConfig in the API image.
 secrets:
   pg_password:
-    file: ${FAB_SECRETS_DIR:-../svc-fab/_secrets}/pg_password
+    file: ${FAB_SECRETS_DIR:-./_secrets}/pg_password
   pg_fab_owner_password:
-    file: ${FAB_SECRETS_DIR:-../svc-fab/_secrets}/pg_fab_owner_password
+    file: ${FAB_SECRETS_DIR:-./_secrets}/pg_fab_owner_password
   pg_fab_ddl_fw_password:
-    file: ${FAB_SECRETS_DIR:-../svc-fab/_secrets}/pg_fab_ddl_fw_password
+    file: ${FAB_SECRETS_DIR:-./_secrets}/pg_fab_ddl_fw_password
   pg_fab_dml_api_password:
-    file: ${FAB_SECRETS_DIR:-../svc-fab/_secrets}/pg_fab_dml_api_password
+    file: ${FAB_SECRETS_DIR:-./_secrets}/pg_fab_dml_api_password
   pg_kc_owner_password:
-    file: ${FAB_SECRETS_DIR:-../svc-fab/_secrets}/pg_kc_owner_password
+    file: ${FAB_SECRETS_DIR:-./_secrets}/pg_kc_owner_password
   pgadmin_password:
-    file: ${FAB_SECRETS_DIR:-../svc-fab/_secrets}/pgadmin_password
+    file: ${FAB_SECRETS_DIR:-./_secrets}/pgadmin_password
   kc_admin_password:
-    file: ${FAB_SECRETS_DIR:-../svc-fab/_secrets}/kc_admin_password
+    file: ${FAB_SECRETS_DIR:-./_secrets}/kc_admin_password
   opensearch_password:
-    file: ${FAB_SECRETS_DIR:-../svc-fab/_secrets}/opensearch_password
+    file: ${FAB_SECRETS_DIR:-./_secrets}/opensearch_password
+  sw_s3_config:
+    file: ${FAB_SECRETS_DIR:-./_secrets}/sw_s3_config.json
   cloudflare_api_token:
-    file: ${FAB_SECRETS_DIR:-../svc-fab/_secrets}/cloudflare_api_token
+    file: ${FAB_SECRETS_DIR:-./_secrets}/cloudflare_api_token

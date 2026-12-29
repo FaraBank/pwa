@@ -1,7 +1,6 @@
 # syntax=docker/dockerfile:1
-ARG ND_VER=24-slim
-ARG NX_VER=alpine
-ARG OG_VER=7.23.0
+ARG ND_VER
+ARG OG_VER
 
 # 1. Generate the API client. Keep OG_VER in sync with openapitools.json.
 FROM --platform=$BUILDPLATFORM openapitools/openapi-generator-cli:v${OG_VER} AS api
@@ -21,10 +20,26 @@ COPY . .
 COPY --from=api /api/gen ./src/api/gen
 RUN npm run build
 
-# 3. Serve it with nginx. Settings are read from the environment when the container starts.
-FROM nginx:${NX_VER} AS runtime
-COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
-COPY --chmod=755 docker/runtime-config.sh /docker-entrypoint.d/50-runtime-config.sh
-COPY --from=build /app/build /usr/share/nginx/html
+# 3. Install only what the server needs at runtime.
+FROM --platform=$BUILDPLATFORM node:${ND_VER} AS prod-deps
+WORKDIR /app
 
-EXPOSE 80
+COPY package.json package-lock.json ./
+RUN --mount=type=cache,target=/root/.npm \
+	npm ci --omit=dev
+
+# 4. Serve it. Settings are read from the environment when the container starts.
+FROM node:${ND_VER} AS runner
+WORKDIR /app
+
+ENV NODE_ENV=production
+ENV PORT=3000
+
+COPY --chown=node:node package.json server.js ./
+COPY --chown=node:node --from=prod-deps /app/node_modules ./node_modules
+COPY --chown=node:node --from=build /app/build ./build
+
+USER node
+EXPOSE 3000
+
+CMD ["node", "server.js"]
