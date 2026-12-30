@@ -29,8 +29,7 @@ services:
     environment:
       CorsConfig__Origins__0: http://localhost:5191
       CorsConfig__Origins__1: http://localhost:19291
-      OAuth2Config__PublicRealmUrl: http://localhost:19213/realms/fab
-      OAuth2Config__Issuers__0: http://localhost:19213/realms/fab
+      AuthConfig__PublicRealmUrl: http://localhost:19213/realms/fab
       StorageConfig__publicUrl: http://localhost:19214
     secrets:
       - pg_fab_dml_api_password
